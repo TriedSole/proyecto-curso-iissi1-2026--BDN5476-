@@ -524,12 +524,14 @@ Cada habitación tendrá un número que la identifique y que no podrá repetirse
 - Registrar la habitación 101 por primera vez: se acepta.
 - Registrar otra habitación con el número 101: se rechaza.
 
-### R.N.17. Edad mínima del titular de una reserva
+#### R.N.17. Edad mínima del titular de una reserva
 Solo podrá realizar una reserva un cliente que tenga al menos 18 años cumplidos en la fecha de entrada de la reserva. La edad se calcula a partir de la fecha de nacimiento del cliente.
 
 **Prueba de aceptación**
 - Un cliente de 17 años crea una reserva: se rechaza.
 - Un cliente de 45 años crea una reserva: se acepta.
+
+
 
 
 ### 4.2. Mapa de historias de usuario
@@ -663,6 +665,7 @@ Como administrador
 quiero que la puntuacion de la reserva este comprendida entre 1 y 5 con hasta una cifra decimal
 para facilitar la lectura de la puntuacion de la reserva
 
+
 **R.N.07. Valoración de una estancia**
 Como administrador 
 quiero que la valoracion solo este disponible tras la finalización de la reserva
@@ -741,7 +744,6 @@ Como empleado del hotel
 quiero poder utilizar el sistema sin formación técnica previa
 para realizar mis tareas desde el primer día
 
--- fin entregable 1 --
 
 ## 5. Modelo conceptual
 

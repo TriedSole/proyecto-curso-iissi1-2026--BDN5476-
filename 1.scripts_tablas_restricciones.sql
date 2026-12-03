@@ -12,7 +12,7 @@ CREATE TABLE Usuario (
     fechaNacimiento DATE NOT NULL,
     correoElectronico VARCHAR(254) NOT NULL,
     numeroTelefono VARCHAR(25) NOT NULL,
-    contrasena VARCHAR(255) NOT NULL COMMENT 'Almacenar el hash, no la contrasena en claro',
+    contrasena VARCHAR(255) NOT NULL,
     esAdmin BOOLEAN NOT NULL DEFAULT FALSE,
     CONSTRAINT pk_usuario PRIMARY KEY (idUsuario),
     CONSTRAINT uq_usuario_dni UNIQUE (dni),

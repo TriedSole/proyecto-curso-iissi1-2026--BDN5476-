@@ -861,8 +861,8 @@ Objetos involucrados:
 
 - Matriz de trazabilidad entre los elementos del modelo conceptual y los requisitos.
 
-| | R.I.01 | R.I.02 | R.I.03 | R.I.04 | R.I.05 | R.I.06 | R.I.07 | R.I.08 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| | RI.01 | RI.02 | RI.03 | RI.04 | RI.05 | RI.06 | RI.07 | RI.08 |
+|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 | **E** Usuario | X | X | X | | | | | |
 | **E** Cliente | X | X | | | X | | | |
 | **E** Empleado | X | | X | | | | X | |
@@ -872,69 +872,86 @@ Objetos involucrados:
 | **E** Incidencia | | | | X | | | X | |
 | **E** Valoración | | | | | | | | X |
 | **A** Cliente – Usuario (perteneceA) | X | X | | | | | | |
-| **A** Cliente – Reserva (realiza) | | | X | | | | | |
-| **A** Reserva – Habitación (asignación) | | X | | | X | | | |
-| **A** Reserva – Servicio (contrata) | | | | X | X | | | |
-| **A** Incidencia – Empleado (atiende) | | | | | X | X | | |
+| **A** Cliente – Reserva (realiza) | | X | | | X | | | |
+| **A** Reserva – Habitación (asignación) | | | | X | X | | | |
+| **A** Reserva – Servicio (contrata) | | | | | X | X | | |
+| **A** Incidencia – Empleado (atiende) | | | | | | | X | |
 | **A** Incidencia – Habitación (afecta) | | | | X | | | X | |
-| **A** Reserva – Valoración (asociada a) | | | | | | | X | |
-| **R** RN-01: Fechas y horarios de entrada y salida | | | | | X | | | |
-| **R** RN-03: Número de huéspedes entre 1 y la capacidad de la habitación | | | | X | X | | | |
-| **R** RN-06: Restricción de puntuación de la valoración: mínimo 1, máximo 5 y un decimal | | | | | | | | | X | | | | | |
-| **R** RN-13: Cálculo del precio total de la reserva | | | | | X | X | | |
-| **R** RN-14: NSS único para cada empleado | | | X | | | | | |
-| **R** RN-16: Número único para cada habitación | | | | X | | | | |
-| **R** RN-17: Edad mínima de 18 años para reservar | X | X | | | | | | |
+| **A** Reserva – Valoración (asociada a) | | | | | | | | X |
+| **R** RN-01: Fechas y horas de entrada y salida | | | | | X | | | |
+| **R** RN-02: Solapamiento de reservas | | | | | X | | | |
+| **R** RN-03: Capacidad de la habitación | | | | X | X | | | |
+| **R** RN-04: Estado de la habitación | | | | X | X | | | |
+| **R** RN-05: Valoración de una estancia | | | | | | | | X |
+| **R** RN-06: Puntuación de una valoración | | | | | | | | X |
+| **R** RN-07: Gestión de incidencias | | | | | | | X | |
+| **R** RN-08: Prioridad de una incidencia | | | | | | | X | |
+| **R** RN-09: Precio total de una reserva | | | | | X | X | | |
+| **R** RN-10: Unicidad del NSS | | | X | | | | | |
+| **R** RN-11: Acceso a la información laboral | | | X | | | | | |
+| **R** RN-12: Número de habitación | | | | X | | | | |
 
-| | RN-01 | RN-02 | RN-03 | RN-04 | RN-05 | RN-06 | RN-07 | RN-08 | RN-09 | RN-10 | RN-11 | RN-12 | RN-13 | RN-14 | RN-15 | RN-16 | RN-17 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| **E** Usuario | | | | | | | | | | | | | | | | |
-| **E** Cliente | | | | | X | | | | | | | | | | | |
-| **E** Empleado | | | | | | | | X | X | | | | | X | X | |
-| **E** Habitación | | X | X | X | | | | | | X | | | X | | | X |
-| **E** Reserva | X | X | X | X | X | | X | | | X | | X | X | | | |
-| **E** Servicio | | | | | | | | | | | | | X | | | |
-| **E** Incidencia | | | | | | | | X | X | X | X | | | | | |
-| **E** Valoración | | | | | X | X | X | | | | | | | | | |
-| **A** Cliente – Usuario (perteneceA) | | | | | | | | | | | | | | | | |
-| **A** Cliente – Reserva (realiza) | | | | | X | | | | | | | | | | | |
-| **A** Reserva – Habitación (asignación)n | | X | X | X | | | | | | X | | | X | | | |
-| **A** Reserva – Servicio (contrata) | | | | | | | | | | | | | X | | | |
-| **A** Incidencia – Habitación (afecta) | | | | | | | | | | X | | | | | | |
-| **A** Incidencia – Empleado (atiende) | | | | | | | | X | X | | | | | | | |
-| **A** Reserva – Valoración (asociada a) | | | | | X | | X | | | | | | | | | |
-| **R** RN-01: Fechas y horarios de entrada y salida | X | | | | | | | | | | | | | | | | |
-| **R** RN-03: Número de huéspedes entre 1 y la capacidad de la habitación | | | X | | | | | | | | | | | | | | |
-| **R** RN-06: Restricción de puntuación de la valoración: mínimo 1, máximo 5 y un decimal | | | | | | | | | X | | | | | |
-| **R** RN-13: Cálculo del precio total de la reserva | | | | | | | | | | | | | X | | | | |
-| **R** RN-14: NSS único para cada empleado | | | | | | | | | | | | | | X | | | |
-| **R** RN-16: Número único para cada habitación | | | | | | | | | | | | | | | | X | |
-| **R** RN-17: Edad mínima de 18 años para reservar | | | | | | | | | | | | | | | | | X |
+| | RN-01 | RN-02 | RN-03 | RN-04 | RN-05 | RN-06 | RN-07 | RN-08 | RN-09 | RN-10 | RN-11 | RN-12 | RN-13 |
+|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| **E** Usuario | | | | | | | | | | | | | |
+| **E** Cliente | | | | | | | | | | | | | X |
+| **E** Empleado | | | | | | | X | | | X | X | | |
+| **E** Habitación | | X | X | X | | | | | X | | | X | |
+| **E** Reserva | X | X | X | X | X | | | | X | | | | X |
+| **E** Servicio | | | | | | | | | X | | | | |
+| **E** Incidencia | | | | | | | X | X | | | | | |
+| **E** Valoración | | | | | X | X | | | | | | | |
+| **A** Cliente – Usuario (perteneceA) | | | | | | | | | | | | | |
+| **A** Cliente – Reserva (realiza) | | | | | | | | | | | | | X |
+| **A** Reserva – Habitación (asignación) | | X | X | X | | | | | X | | | | |
+| **A** Reserva – Servicio (contrata) | | | | | | | | | X | | | | |
+| **A** Incidencia – Empleado (atiende) | | | | | | | X | | | | | | |
+| **A** Incidencia – Habitación (afecta) | | | | | | | | | | | | | |
+| **A** Reserva – Valoración (asociada a) | | | | | X | | | | | | | | |
+| **R** RN-01: Fechas y horas de entrada y salida | X | | | | | | | | | | | | |
+| **R** RN-02: Solapamiento de reservas | | X | | | | | | | | | | | |
+| **R** RN-03: Capacidad de la habitación | | | X | | | | | | | | | | |
+| **R** RN-04: Estado de la habitación | | | | X | | | | | | | | | |
+| **R** RN-05: Valoración de una estancia | | | | | X | | | | | | | | |
+| **R** RN-06: Puntuación de una valoración | | | | | | X | | | | | | | |
+| **R** RN-07: Gestión de incidencias | | | | | | | X | | | | | | |
+| **R** RN-08: Prioridad de una incidencia | | | | | | | | X | | | | | |
+| **R** RN-09: Precio total de una reserva | | | | | | | | | X | | | | |
+| **R** RN-10: Unicidad del NSS | | | | | | | | | | X | | | |
+| **R** RN-11: Acceso a la información laboral | | | | | | | | | | | X | | |
+| **R** RN-12: Número de habitación | | | | | | | | | | | | X | |
+| **R** RN-13: Edad mínima del titular | | | | | | | | | | | | | X |
 
-| | RF-01 | RF-02 | RF-03 | RF-04 | RF-05 | RF-06 | RF-07 | RF-08 | RF-09 | RF-10 | RF-11 | RF-12 | RF-13 | RF-14 |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| **E** Usuario |  |  |  |  |  |  |  |  |  |  |  | X | X |  |
-| **E** Cliente | X |  |  |  |  |  |  |  |  |  |  | X | X |  |
-| **E** Empleado |  |  |  | X |  |  |  | X |  |  |  | X | X |  |
-| **E** Habitación | X | X | X | X | X | X |  |  |  | X |  |  |  | X |
-| **E** Reserva | X |  | X |  |  | X |  |  | X | X |  |  |  |  |
-| **E** Servicio | X |  |  |  |  |  | X |  |  |  |  |  |  |  |
-| **E** Incidencia |  |  | X | X | X |  |  |  |  |  |  |  |  | X |
-| **E** Valoración |  |  |  |  |  |  |  |  | X |  | X |  |  |  |
-| **A** Cliente – Usuario (perteneceA) |  |  |  |  |  |  |  |  |  |  |  | X | X |  |
-| **A** Cliente – Reserva (realiza) | X |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| **A** Reserva – Habitación (asignación) | X |  | X |  |  | X |  |  |  | X |  |  |  |  |
-| **A** Reserva – Servicio (contrata) | X |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| **A** Incidencia – Habitación (afecta) |  |  | X | X | X |  |  |  |  |  |  |  |  | X |
-| **A** Incidencia – Empleado (atiende) |  |  |  | X |  |  |  |  |  |  |  |  |  |  |
-| **A** Reserva – Valoración (asociada a) |  |  |  |  |  |  |  |  | X |  |  |  |  |  |
-| **R** RN-01: Fechas y horarios de entrada y salida. | X | | | | | | | | | | | | | |
-| **R** RN-03: Número de huéspedes entre 1 y la capacidad de la habitación | | | X | | | | | | | | | | | |
-| **R** RN-06: Restricción de puntuación de la valoración: mínimo 1, máximo 5 y un decimal | | | | | | | | | X | | | | | |
-| **R** RN-13: Cálculo del precio total de la reserva | X | | | | | | | | | | | | | |
-| **R** RN-14: NSS único para cada empleado | | | | | | | | X | | | | | | |
-| **R** RN-16: Número único para cada habitación | | | | | | X | | | | | | | | |
-| **R** RN-17: Edad mínima de 18 años para reservar | | | | | | | | | | | | | | |
+| | RF-01 | RF-02 | RF-03 | RF-04 | RF-05 | RF-06 | RF-07 | RF-08 | RF-09 | RF-10 | RF-11 | RF-12 | RF-13 |
+|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| **E** Usuario | | | | | | | X | | | | X | X | |
+| **E** Cliente | X | | | | | | | | | X | X | X | |
+| **E** Empleado | | X | X | X | | | X | | X | | X | X | |
+| **E** Habitación | X | X | X | X | X | | | | X | | | | X |
+| **E** Reserva | X | | X | | X | | | X | X | X | | | |
+| **E** Servicio | X | | | | | X | | | | | | | |
+| **E** Incidencia | | | | X | | | | | | | | | X |
+| **E** Valoración | | | | | | | | X | | X | | | |
+| **A** Cliente – Usuario (perteneceA) | | | | | | | | | | | X | X | |
+| **A** Cliente – Reserva (realiza) | X | | | | | | | | | | | | |
+| **A** Reserva – Habitación (asignación) | X | | X | | X | | | | X | | | | |
+| **A** Reserva – Servicio (contrata) | X | | | | | | | | | | | | |
+| **A** Incidencia – Empleado (atiende) | | | | X | | | | | | | | | |
+| **A** Incidencia – Habitación (afecta) | | | | X | | | | | | | | | X |
+| **A** Reserva – Valoración (asociada a) | | | | | | | | X | | X | | | |
+| **R** RN-01: Fechas y horas de entrada y salida | X | | | | | | | | | | | | |
+| **R** RN-02: Solapamiento de reservas | | | X | | | | | | X | | | | |
+| **R** RN-03: Capacidad de la habitación | | | | | | | | | | | | | |
+| **R** RN-04: Estado de la habitación | | | X | | | | | | | | | | |
+| **R** RN-05: Valoración de una estancia | | | | | | | | X | | | | | |
+| **R** RN-06: Puntuación de una valoración | | | | | | | | X | | | | | |
+| **R** RN-07: Gestión de incidencias | | | | | | | | | | | | | |
+| **R** RN-08: Prioridad de una incidencia | | | | X | | | | | | | | | |
+| **R** RN-09: Precio total de una reserva | X | | | | | | | | | | | | |
+| **R** RN-10: Unicidad del NSS | | | | | | | X | | | | | | |
+| **R** RN-11: Acceso a la información laboral | | | | | | | X | | | | | | |
+| **R** RN-12: Número de habitación | | X | | | | | | | | | | | |
+| **R** RN-13: Edad mínima del titular | | | | | | | | | | | | | |
 
 ## 7. Modelo relacional en 3FN
 

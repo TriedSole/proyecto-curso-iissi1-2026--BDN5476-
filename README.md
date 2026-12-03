@@ -797,7 +797,7 @@ Objetos involucrados:
 `r1.Reserva` (fechaEntrada=10/10/2026, fechaSalida=13/10/2026, númeroHuéspedes=2, estadoReserva=finalizada, precioTotal=255)\
 `v1.Valoración` (puntuación=4.5, descripcion="Muy buena estancia", fechaValoración=14/10/2026)
 
-![Diagrama de objetos EP-01](img/EP-01.drawio.png)
+![Diagrama de objetos EP-01](diagramas/EP-01.svg)
 
 **ESCENARIO DE PRUEBA EP-02: Disponibilidad de habitaciones**
 
@@ -824,7 +824,7 @@ Objetos involucrados:
 | Habitación 102 | Rechazado | En mantenimiento (RN-04) |
 | Cliente de 17 años reserva la 101 | Rechazado | Menor de edad (RN-13) |
 
-![Diagrama de objetos EP-02](img/EP-02.drawio.png)
+![Diagrama de objetos EP-02](diagramas/EP-02.svg)
 
 **ESCENARIO DE PRUEBA EP-03: Gestión de incidencias y empleados**
 
@@ -854,7 +854,7 @@ Objetos involucrados:
 | Crear empleado con NSS 281234567890 | Rechazado | RN-10 |
 | Crear incidencia con prioridad "urgente" | Rechazado | RN-08 |
 
-![Diagrama de objetos EP-03](img/EP-03.drawio.png)
+![Diagrama de objetos EP-03](diagramas/EP-03.svg)
 
 ## 6. Matrices de trazabilidad
 

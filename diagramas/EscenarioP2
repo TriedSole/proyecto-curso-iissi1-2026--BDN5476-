@@ -1,0 +1,92 @@
+@startuml EP-02
+title EP-02: Disponibilidad de habitaciones
+
+skinparam shadowing false
+skinparam object {
+  BackgroundColor White
+  BorderColor Black
+}
+
+object "u1 : Cliente" as u1 {
+  nombre = "Carlos"
+  apellido = "Pérez"
+  dni = "67485926L"
+  fechaNacimiento = 20/08/1985
+  correoElectronico = "carlos.perez@gmail.com"
+  numeroTelefono = 611223344
+  contraseña = "********"
+  nacionalidad = "Española"
+}
+
+object "u2 : Cliente" as u2 {
+  nombre = "Ana"
+  apellido = "Soto"
+  dni = "82036471M"
+  fechaNacimiento = 14/02/1992
+  correoElectronico = "ana.soto@gmail.com"
+  numeroTelefono = 622334455
+  contraseña = "********"
+  nacionalidad = "Española"
+}
+
+object "u3 : Cliente" as u3 {
+  nombre = "Lucía"
+  apellido = "Navarro"
+  dni = "90517342K"
+  fechaNacimiento = 14/06/2010
+  correoElectronico = "lucia.navarro@gmail.com"
+  numeroTelefono = 633445566
+  contraseña = "********"
+  nacionalidad = "Española"
+}
+
+object "h1 : Habitación" as h1 {
+  número = 101
+  /planta = 1
+  tipo = doble
+  capacidad = 2
+  precio = 80
+  estado = disponible
+}
+
+object "h2 : Habitación" as h2 {
+  número = 102
+  /planta = 1
+  tipo = doble
+  capacidad = 2
+  precio = 80
+  estado = mantenimiento
+}
+
+object "r1 : Reserva" as r1 {
+  fechaEntrada = 10/10/2026
+  fechaSalida = 15/10/2026
+  númeroHuéspedes = 2
+  estadoReserva = confirmada
+  /precioTotal = 400
+}
+
+object "r2 : Reserva" as r2 {
+  fechaEntrada = 15/10/2026
+  fechaSalida = 18/10/2026
+  númeroHuéspedes = 1
+  estadoReserva = pendiente
+  /precioTotal = 240
+}
+
+u1 -- r1 : realiza
+u2 -- r2 : realiza
+r1 -- h1 : asignada a
+r2 -- h1 : asignada a
+
+note right of u3
+  Menor de edad: su intento
+  de reserva se rechaza (RN-13)
+end note
+
+note right of h2
+  En mantenimiento: no admite
+  reservas (RN-04)
+end note
+
+@enduml

@@ -1,0 +1,100 @@
+@startuml EP-03
+title EP-03: Gestión de incidencias y empleados
+
+skinparam shadowing false
+skinparam object {
+  BackgroundColor White
+  BorderColor Black
+}
+
+object "u1 : Cliente / Empleado" as u1 {
+  nombre = "Marta"
+  apellido = "García"
+  dni = "23456789B"
+  fechaNacimiento = 03/03/1995
+  correoElectronico = "marta.garcia@gmail.com"
+  numeroTelefono = 644556677
+  contraseña = "********"
+  nacionalidad = "Española"
+  nss = "281234567890"
+  puesto = recepcionista
+  salario = 1500
+}
+
+object "u2 : Empleado" as u2 {
+  nombre = "Pedro"
+  apellido = "Porro"
+  dni = "87149586S"
+  fechaNacimiento = 09/11/1988
+  correoElectronico = "pedro.porro@gmail.com"
+  numeroTelefono = 655667788
+  contraseña = "********"
+  nss = "285496387412"
+  puesto = mantenimiento
+  salario = 1600
+}
+
+object "u3 : Cliente" as u3 {
+  nombre = "Laura"
+  apellido = "Lebrel"
+  dni = "74581469L"
+  fechaNacimiento = 22/12/1966
+  correoElectronico = "laura.lebrel@gmail.com"
+  numeroTelefono = 666778899
+  contraseña = "********"
+  nacionalidad = "Española"
+}
+
+object "h1 : Habitación" as h1 {
+  número = 104
+  /planta = 1
+  tipo = triple
+  capacidad = 3
+  precio = 95
+  estado = disponible
+}
+
+object "i1 : Incidencia" as i1 {
+  fecha = 01/10/2026
+  descripcion = "Cama sin hacer"
+  estadoIncidencia = pendiente
+  prioridad = baja
+  tipoIncidencia = necesitaLimpieza
+}
+
+object "i2 : Incidencia" as i2 {
+  fecha = 02/10/2026
+  descripcion = "Enchufe sin corriente"
+  estadoIncidencia = enCurso
+  prioridad = media
+  tipoIncidencia = desperfectoElectricidad
+}
+
+object "i3 : Incidencia" as i3 {
+  fecha = 28/09/2026
+  descripcion = "Hormigas en la terraza"
+  estadoIncidencia = resuelta
+  prioridad = alta
+  tipoIncidencia = plaga
+}
+
+i1 -- h1 : afecta
+i2 -- h1 : afecta
+i3 -- h1 : afecta
+u2 -- i2 : atiende
+u2 -- i3 : atiende
+
+note right of u3
+  Solo clienta: no se le puede
+  asignar una incidencia (RN-07)
+end note
+
+note bottom of i1
+  Pendiente: puede quedar
+  sin empleado (RN-07)
+end note
+
+note bottom of u1
+    Usuarios: un usuario puede ser a su vez cliente y empleado
+end note
+@enduml

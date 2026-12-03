@@ -1,0 +1,55 @@
+@startuml EP-01
+title EP-01: Reserva válida con servicio y valoración
+
+skinparam shadowing false
+skinparam object {
+  BackgroundColor White
+  BorderColor Black
+}
+
+object "u1 : Cliente" as u1 {
+  nombre = "Bruno"
+  apellido = "Artigas"
+  dni = "20131126V"
+  fechaNacimiento = 12/05/1990
+  correoElectronico = "brunoartigas@gmail.com"
+  numeroTelefono = 679523653
+  contraseña = "********"
+  nacionalidad = "Española"
+}
+
+object "h1 : Habitación" as h1 {
+  número = 101
+  /planta = 1
+  tipo = doble
+  capacidad = 2
+  precio = 80
+  estado = disponible
+}
+
+object "s1 : Servicio" as s1 {
+  nombre = "Desayuno"
+  descripcion = "Desayuno buffet"
+  precio = 15
+}
+
+object "r1 : Reserva" as r1 {
+  fechaEntrada = 10/10/2026
+  fechaSalida = 13/10/2026
+  númeroHuéspedes = 2
+  estadoReserva = finalizada
+  /precioTotal = 255
+}
+
+object "v1 : Valoración" as v1 {
+  puntuación = 4.5
+  descripcion = "Muy buena estancia"
+  fechaValoración = 14/10/2026
+}
+
+u1 -- r1 : realiza
+r1 -- h1 : asignada a
+r1 -- s1 : contrata
+r1 -- v1 : asociada a
+
+@enduml

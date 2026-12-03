@@ -4,6 +4,16 @@
 -- Las RN que requieren consultar otras filas o tablas se implementaran
 -- en los scripts de funciones, procedimientos, consultas y triggers.
 
+DROP TABLE IF EXISTS Valoracion;
+DROP TABLE IF EXISTS ReservaServicio;
+DROP TABLE IF EXISTS Incidencia;
+DROP TABLE IF EXISTS Reserva;
+DROP TABLE IF EXISTS Servicio;
+DROP TABLE IF EXISTS Habitacion;
+DROP TABLE IF EXISTS Empleado;
+DROP TABLE IF EXISTS Cliente;
+DROP TABLE IF EXISTS Usuario;
+
 CREATE TABLE Usuario (
     idUsuario INT UNSIGNED AUTO_INCREMENT,
     nombre VARCHAR(100) NOT NULL,

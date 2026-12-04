@@ -954,11 +954,25 @@ Objetos involucrados:
 
 ## 7. Modelo relacional en 3FN
 
-- Relaciones obtenidas al aplicar la transformación del modelo conceptual.
+Las relaciones obtenidas en 3FN al pasar de modelo conceptual a modelo relacional son las siguientes:
+
+  -Usuarios(idUsuario [PK], dni [AK], correoElectronico [AK], nombre, apellido, fechaNacimiento, numeroTelefono, contrasena, esAdmin)
+  -Empleados(idEmpleado [PK], nss [AK], idUsuario [AK, FK $\rightarrow$ Usuarios], puesto, salario)
+  -Clientes(idCliente [PK], idUsuario [AK, FK $\rightarrow$ Usuarios], salario)
+  -Habitaciones(idHabitación [PK], correoElectronico [AK], tipo, capacidad, precio, estado)
+  -Reservas(idReserva [PK], idCliente [FK $\rightarrow$ Clientes], idHabitación [FK $\rightarrow$ Habitaciones], fechaEntrada, fechaSalida, numeroHuespedes, estado)
+  -Valoraciones(idValoracion [PK], idReserva [AK, FK $\rightarrow$ Reservas], puntuacion, comentario, fecha)
+  -Incidencias(idCliente[PK], idHabitación [FK $\rightarrow$ Habitaciones], idEmpleado [FK $\rightarrow$ Empleados], fecha, descripcion, tipo, prioridad, estado)
+  -Servicios(idServicio[PK], nombre [AK], descripcion, precio)
+  -ServiciosReservas(idServiciosReservas [PK], idReserva [AK, FK $\rightarrow$ Reservas], idServicio [AK, FK $\rightarrow$ Servicios])
 
 ### 7.1.  Justificación de la estrategia de transformación de jerarquías
 
-- si se identificaron jerarquías en el MC.
+En el Modelo Conceptual se identificó una jerarquía formada por la entidad supertipo Usuario y las entidades subtipo Empleado y Cliente, definida por las restricciones completa y solapada, indicando que un usuario es al menos uno de los dos subtipos y que puede desempeñar ambos roles a la vez.
+
+La estrategia usada para la transformación ha sido crear una tabla por tipo y tabla por subtipo, vinculando los subtipos a Usuarios mediante una clave foránea. 
+
+Se ha decidido usar esta transformación para eliminar valores nulos en la base de datos. Además, al otorgar a cada subtipo de una tabla propia podemos hacer que un usuario este referido simultaneamente a un empleado y a un cliente.
 
 ### 8. Matriz de trazabilidad MC/SQL (opcional)
 

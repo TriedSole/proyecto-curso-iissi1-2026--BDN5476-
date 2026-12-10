@@ -777,7 +777,7 @@ para realizar mis tareas desde el primer día.
 
 Aqui se presenta el diagrama de clases:
 
-![Diagrama de clases UML](img/DiagramaUML.drawio.png)
+![Diagrama de clases UML](diagramas/DiagramaClases.svg)
 
 ### 5.2. Escenarios de prueba
 

@@ -1,0 +1,152 @@
+@startuml DiagramaClases
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+
+class Usuario {
+  nombre
+  apellido
+  dni
+  correoElectrónico
+  númeroTeléfono
+  contraseña
+}
+
+class Cliente {
+  fechaNacimiento
+  nacionalidad
+}
+
+class Empleado {
+  nss
+  puesto : PuestoDeTrabajo
+  salario
+  esAdministrador : boolean
+}
+
+class "Habitación" as Habitacion {
+  número
+  tipo : Tipo_Habitacion
+  capacidad
+  precio
+  estado : EstadoHabitacion
+}
+
+class Reserva {
+  fechaEntrada
+  fechaSalida
+  númeroHuéspedes
+  estadoReserva : EstadoReserva
+  precioTotal
+}
+
+class Servicio {
+  nombre
+  descripcion
+  precio
+}
+
+class Incidencia {
+  fecha
+  descripcion
+  estadoIncidencia : EstadoIncidencia
+  prioridad : Prioridad
+  tipoIncidencia : TipoIncidencia
+}
+
+class Valoracion {
+  puntuacion
+  descripcion [0..1]
+  fechaValoracion
+}
+
+enum TipoIncidencia {
+  necesitaLimpieza
+  desperfectoFontanería
+  dañoMoviliario
+  desperfectoElectricidad
+  desperfectoInmueble
+  desapariciónMaterial
+  plagas
+  otra
+}
+
+enum Tipo_Habitacion {
+  individual
+  doble
+  dobleCamasSeparadas
+  triple
+  cuadrupleLiteras
+  suite
+}
+
+enum PuestoDeTrabajo {
+  limpiador/a
+  recepcionista
+  mantenimiento
+  cocinero
+  botones
+  aparcadorDeCoches
+}
+
+enum EstadoReserva {
+  pendiente
+  confirmada
+  cancelada
+  finalizada
+}
+
+enum EstadoHabitacion {
+  ocupada
+  disponible
+  mantenimiento
+}
+
+enum EstadoIncidencia {
+  pendiente
+  enCurso
+  resuelta
+}
+
+enum Prioridad {
+  baja
+  media
+  alta
+}
+
+Usuario <|-- Cliente
+Usuario <|-- Empleado
+note on link
+  {completa, solapada}
+end note
+
+Cliente "1" -- "0..*" Reserva : realiza
+Empleado "0..1" -- "0..*" Incidencia : atiende
+Habitacion "1" *-- "0..*" Incidencia : tiene
+Reserva "0..*" -- "1" Habitacion : asociada
+Reserva "1" *-- "0..1" Valoracion : perteneceA
+Reserva "*" -- "*" Servicio : contrata
+Reserva "0..*" -- "0..1" Empleado : EsGestionada >
+
+
+note "RN17\nSolo se puede reservar\nsi edad>=18" as N17
+N17 .. Cliente
+
+note "RN14\nEl nss es único para\ncada empleado" as N14
+N14 .. Empleado
+
+note "RN16\nEl número es único\npara cada habitación" as N16
+N16 .. Habitacion
+
+note "RN13\nPrecioTotal = Habitación.precio *\nnúmero de noches + ΣServicio.precio" as N13
+N13 .. Reserva
+
+note "RN1\nLa fecha de salida de una reserva deberá\nser posterior a la fecha de entrada.\nLa hora de entrada es siempre a las 14:00\ny la de salida a las 12:00." as N1
+N1 .. Reserva
+
+note "RN3\nnúmeroHuéspedes >= 1 y <= capacidad" as N3
+N3 .. Reserva
+
+note "RN6\nMin -> 1\nMax -> 5\nSolo 1 decimal" as NVal
+NVal .. Valoracion
+
+@enduml

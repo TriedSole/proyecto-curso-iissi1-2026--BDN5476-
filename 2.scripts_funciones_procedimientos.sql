@@ -12,32 +12,27 @@ DELIMITER ;
 -- 2. PRECIO TOTAL DE UNA RESERVA (NÚMERO DE NOCHES * PRECIO POR NOCHE + PRECIOS DE LOS SERVICIOS)
 
 DELIMITER //
-CREATE OR REPLACE FUNCTION precio_total_reserva (idReserva INT) RETURNS DECIMAL (10,2)
+CREATE OR REPLACE FUNCTION precio_total_reserva (p_idReserva INT) RETURNS DECIMAL(10,2)
 BEGIN
-	DECLARE precioPorNoche DECIMAL (10,2);
-	DECLARE noches INT;
-	DECLARE servicios DECIMAL (10,2);
-	
-	SET precioPorNoche = (
-		SELECT h.precio
-		FROM Reservas r
-		JOIN Habitaciones h ON h.idHabitacion = r.idHabitacion
-		WHERE r.idReserva = idReserva
-	);
-	
-	SET noches = (
-		SELECT num_noches (r.fechaEntrada, r.fechaSalida)
-		FROM Reservas r
-		WHERE r.idReserva = idReserva);
-	
-	SET servicios = (
-   	SELECT SUM(s.precio)
-   	FROM ServiciosContratados sc
-   	JOIN Servicios s ON s.idServicio = sc.idServicio
-   	WHERE sc.idReserva = idReserva
-	);
-	
-	RETURN noches * precioPorNoche + servicios;
+    DECLARE precioPorNoche DECIMAL(10,2);
+    DECLARE noches INT;
+    DECLARE servicios DECIMAL(10,2);
+
+    SELECT h.precio INTO precioPorNoche
+    FROM Reservas r
+    JOIN Habitaciones h ON h.idHabitacion = r.idHabitacion
+    WHERE r.idReserva = p_idReserva;
+
+    SELECT num_noches(r.fechaEntrada, r.fechaSalida) INTO noches
+    FROM Reservas r
+    WHERE r.idReserva = p_idReserva;
+
+    SELECT COALESCE(SUM(s.precio), 0) INTO servicios
+    FROM ServiciosContratados sc
+    JOIN Servicios s ON s.idServicio = sc.idServicio
+    WHERE sc.idReserva = p_idReserva;
+
+    RETURN (noches * precioPorNoche) + servicios;
 END //
 DELIMITER ;
 
@@ -110,73 +105,70 @@ DELIMITER ;
 
 DELIMITER //
 CREATE OR REPLACE PROCEDURE crear_reserva (
-   IN p_idCliente INT,
-   IN p_idHabitacion INT,
-   IN p_fechaEntrada DATE,
-   IN p_fechaSalida DATE,
-   IN p_numeroHuespedes INT
+    IN p_idCliente INT,
+    IN p_idHabitacion INT,
+    IN p_fechaEntrada DATE,
+    IN p_fechaSalida DATE,
+    IN p_numeroHuespedes INT
 )
 BEGIN
     DECLARE v_nacimiento DATE;
     DECLARE v_capacidad  INT;
+    DECLARE v_numero     INT;
     DECLARE v_entrada    DATETIME;
     DECLARE v_salida     DATETIME;
-    DECLARE v_idReserva INT;
-    
-    
-   SET v_entrada = TIMESTAMP(p_fechaEntrada, '14:00:00');
-   SET v_salida  = TIMESTAMP(p_fechaSalida,  '12:00:00');
-   
-   IF p_fechaSalida <= p_fechaEntrada THEN
+    DECLARE v_idReserva  INT;
+
+    SET v_entrada = TIMESTAMP(p_fechaEntrada, '14:00:00');
+    SET v_salida  = TIMESTAMP(p_fechaSalida,  '12:00:00');
+
+    IF p_fechaSalida <= p_fechaEntrada THEN
         SIGNAL SQLSTATE '45000'
             SET MESSAGE_TEXT = 'RN-01: la fecha de salida debe ser posterior a la de entrada';
     END IF;
-	
-	SELECT u.fechaNacimiento INTO v_nacimiento
+
+    SELECT u.fechaNacimiento INTO v_nacimiento
     FROM Clientes c
     JOIN Usuarios u ON u.idUsuario = c.idUsuario
     WHERE c.idCliente = p_idCliente;
-	
-	IF v_nacimiento IS NULL THEN
+
+    IF v_nacimiento IS NULL THEN
         SIGNAL SQLSTATE '45000'
             SET MESSAGE_TEXT = 'El cliente indicado no existe';
     END IF;
-   
-   IF NOT mayor_edad(v_nacimiento, v_entrada) THEN
+
+    IF NOT mayor_edad(v_nacimiento, v_entrada) THEN
         SIGNAL SQLSTATE '45000'
             SET MESSAGE_TEXT = 'RN-13: el titular debe tener al menos 18 años en la fecha de entrada';
     END IF;
-    
-   SELECT capacidad INTO v_capacidad
+
+    SELECT capacidad, numero INTO v_capacidad, v_numero
     FROM Habitaciones
     WHERE idHabitacion = p_idHabitacion
     FOR UPDATE;
-    
-	IF v_capacidad IS NULL THEN
+
+    IF v_capacidad IS NULL THEN
         SIGNAL SQLSTATE '45000'
             SET MESSAGE_TEXT = 'La habitación indicada no existe';
     END IF;
-    
-   IF p_numeroHuespedes IS NULL OR p_numeroHuespedes < 1
+
+    IF p_numeroHuespedes IS NULL OR p_numeroHuespedes < 1
        OR p_numeroHuespedes > v_capacidad THEN
         SIGNAL SQLSTATE '45000'
             SET MESSAGE_TEXT = 'RN-03: el número de huéspedes debe ser al menos 1 y no superar la capacidad';
     END IF;
-   
-   IF NOT habitacion_disponible(p_idHabitacion, v_entrada, v_salida) THEN
+
+    IF NOT habitacion_disponible(v_numero, v_entrada, v_salida) THEN
         SIGNAL SQLSTATE '45000'
             SET MESSAGE_TEXT = 'RN-02/RN-04: la habitación está en mantenimiento o ya está reservada en esas fechas';
     END IF;
-    
-   INSERT INTO Reservas (fechaEntrada, fechaSalida, numeroHuespedes,
+
+    INSERT INTO Reservas (fechaEntrada, fechaSalida, numeroHuespedes,
                           estado, idCliente, idHabitacion)
     VALUES (v_entrada, v_salida, p_numeroHuespedes,
-            'pendiente', p_idCliente, p_idHabitacion,
-				num_noches(v_entrada, v_salida) *
-            (SELECT precio FROM Habitaciones WHERE idHabitacion = p_idHabitacion));
+            'pendiente', p_idCliente, p_idHabitacion);
 
-SET v_idReserva = LAST_INSERT_ID();
-
+    SET v_idReserva = LAST_INSERT_ID();
 END //
 DELIMITER ;
 
@@ -261,26 +253,22 @@ CREATE OR REPLACE PROCEDURE contratar_servicio (
 )
 BEGIN
     DECLARE v_estado VARCHAR(20);
-    
+
     SELECT estado INTO v_estado
     FROM Reservas
     WHERE idReserva = p_idReserva;
 
     IF v_estado IS NULL THEN
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'La reserva no existe';
+        SIGNAL SQLSTATE '45000'
+            SET MESSAGE_TEXT = 'La reserva no existe';
     END IF;
 
     IF v_estado IN ('cancelada', 'finalizada') THEN
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'No se pueden contratar servicios en una reserva cancelada o finalizada';
+        SIGNAL SQLSTATE '45000'
+            SET MESSAGE_TEXT = 'No se pueden contratar servicios en una reserva cancelada o finalizada';
     END IF;
-    
+
     INSERT INTO ServiciosContratados (idReserva, idServicio)
     VALUES (p_idReserva, p_idServicio);
-
-    UPDATE Reservas
-    SET precioTotal = precio_total_reserva(p_idReserva)
-    WHERE idReserva = p_idReserva;
-
-    COMMIT;
 END //
 DELIMITER ;

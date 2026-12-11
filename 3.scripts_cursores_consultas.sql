@@ -1,4 +1,5 @@
---Vistas de consultas
+-- GESTION HOTELERA - HOTEL IAJE LAS PRADERAS
+-- IISSI-1 | Entregable 3 | Script 3: Vistas
 
 -- 1. Habitaciones disponibles, ordenadas por precio
 

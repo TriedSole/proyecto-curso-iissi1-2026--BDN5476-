@@ -1,9 +1,8 @@
 -- GESTION HOTELERA - HOTEL IAJE LAS PRADERAS
--- IISSI-1 | Entregable 3 | Script 1: tablas y restricciones
+-- Script 1: CREACIÓN DE TABLAS
 -- Elimina las tablas existentes y las vuelve a crear, de modo que
 -- el script se puede ejecutar varias veces.
--- Las RN que requieren consultar otras filas o tablas se implementaran
--- en los scripts de funciones, procedimientos, consultas y triggers.
+
 
 DROP TABLE IF EXISTS Valoraciones;
 DROP TABLE IF EXISTS ServiciosContratados;

@@ -1,6 +1,5 @@
 -- GESTION HOTELERA - HOTEL IAJE LAS PRADERAS
--- IISSI-1 | Entregable 3 | Script 4: Triggers
-
+-- Script 4: CREACIÓN DE TRIGGERS
 
 -- Sobre Reservas
 

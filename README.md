@@ -1046,6 +1046,5 @@ Se ha decidido usar esta transformación para eliminar valores nulos en la base 
 | precio_total_reserva (función) |  |  |  | X | X | X |  |  |  |  | X | X |  |  |  |  |  |  |  |  |  |  |  | X |  |  |  |
 
 Se consideran todo tipo de constraints declarativas (aquellas definidas durante el CREATE TABLE).
--- fin entregable 3 --
 
 ## Referencias

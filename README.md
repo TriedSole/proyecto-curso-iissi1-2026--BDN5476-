@@ -982,25 +982,6 @@ La estrategia usada para la transformación ha sido crear una tabla por tipo y t
 
 Se ha decidido usar esta transformación para eliminar valores nulos en la base de datos. Además, al otorgar a cada subtipo de una tabla propia podemos hacer que un usuario este referido simultaneamente a un empleado y a un cliente.
 
-### 8. Matriz de trazabilidad MC/SQL (opcional)
-
-- Restricciones sobre el MC / Elementos del modelo tecnológico (SQL) (Triggers, checks, etc.)
-- Incluir Reglas de negocio — Constraints/Triggers en las matrices de trazabilidad para el entregable 3
-
-|       | EntidadX   | AsociaciónX  | RestricciónX  | Entidad2 ...   |
-|:-------|:-------|:-------|:-------|:-------|
-| TABLA-1 |        |        |        |        |
-| TABLA-2 |        |        |        |        |
-| TABLA-3 |        |        |        |        |
-| TABLA-4 |        |        |        |        |
-| TRIG-1 |        |        |        |        |
-| TRIG-2 | X      | X      |        | X      |
-| TRIG-3 |        | X      |        | X      |
-| TRIG-4 |        |        | X      |        |
-| CONST-1 |        |        |        |        |
-| CONST-2 | X      | X      |        | X      |
-| CONST-3 |        | X      |        | X      |
-| CONST-4 |        |        | X      |        |
 
 ## 8. Matriz de trazabilidad MC/SQL
 

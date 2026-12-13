@@ -960,15 +960,15 @@ Las relaciones obtenidas en 3FN al pasar de modelo conceptual a modelo relaciona
   
   -Empleados(idEmpleado [PK], nss [AK], idUsuario [AK, FK $\rightarrow$ Usuarios], puesto, salario)
   
-  -Clientes(idCliente [PK], idUsuario [AK, FK $\rightarrow$ Usuarios], salario)
+  -Clientes(idCliente [PK], idUsuario [AK, FK $\rightarrow$ Usuarios], nacionalidad)
   
-  -Habitaciones(idHabitación [PK], correoElectronico [AK], tipo, capacidad, precio, estado)
+  -Habitaciones(idHabitación [PK], numero [AK], tipo, capacidad, precio, estado)
   
   -Reservas(idReserva [PK], idCliente [FK $\rightarrow$ Clientes], idHabitación [FK $\rightarrow$ Habitaciones], fechaEntrada, fechaSalida, numeroHuespedes, estado)
   
   -Valoraciones(idValoracion [PK], idReserva [AK, FK $\rightarrow$ Reservas], puntuacion, comentario, fecha)
   
-  -Incidencias(idCliente[PK], idHabitación [FK $\rightarrow$ Habitaciones], idEmpleado [FK $\rightarrow$ Empleados], fecha, descripcion, tipo, prioridad, estado)
+  -Incidencias(idIncidencia [PK], idHabitación [FK $\rightarrow$ Habitaciones], idEmpleado [FK $\rightarrow$ Empleados], fecha, descripcion, tipo, prioridad, estado)
   
   -Servicios(idServicio[PK], nombre [AK], descripcion, precio)
   

@@ -1002,6 +1002,49 @@ Se ha decidido usar esta transformación para eliminar valores nulos en la base 
 | CONST-3 |        | X      |        | X      |
 | CONST-4 |        |        | X      |        |
 
+## 8. Matriz de trazabilidad MC/SQL
+
+**Entidades:** Usu (Usuario), Cli (Cliente), Emp (Empleado), Hab (Habitación), Res (Reserva), Ser (Servicio), Inc (Incidencia), Val (Valoración).
+
+**Asociaciones:** A1 Cliente–Usuario (perteneceA), A2 Cliente–Reserva (realiza), A3 Reserva–Habitación (asignación), A4 Reserva–Servicio (contrata), A5 Incidencia–Empleado (atiende), A6 Incidencia–Habitación (afecta), A7 Reserva–Valoración (asociada a).
+
+| Elemento SQL | Usu | Cli | Emp | Hab | Res | Ser | Inc | Val | A1 | A2 | A3 | A4 | A5 | A6 | A7 | RN01 | RN02 | RN03 | RN04 | RN05 | RN06 | RN07 | RN08 | RN09 | RN10 | RN12 | RN13 |
+|:--|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| Usuarios | X |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Clientes |  | X |  |  |  |  |  |  | X |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Empleados |  |  | X |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Habitaciones |  |  |  | X |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Servicios |  |  |  |  |  | X |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Reservas |  |  |  |  | X |  |  |  |  | X | X |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| ServiciosContratados |  |  |  |  |  |  |  |  |  |  |  | X |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Incidencias |  |  |  |  |  |  | X |  |  |  |  |  | X | X |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Valoraciones |  |  |  |  |  |  |  | X |  |  |  |  |  |  | X |  |  |  |  |  |  |  |  |  |  |  |  |
+| trg_reserva_before_insert | X | X |  | X | X |  |  |  |  | X | X |  |  |  |  | X | X | X | X |  |  |  |  |  |  |  | X |
+| trg_reserva_before_update | X | X |  | X | X |  |  |  |  | X | X |  |  |  |  | X | X | X | X |  |  |  |  |  |  |  | X |
+| trg_valoraciones_before_insert |  |  |  |  | X |  |  | X |  |  |  |  |  |  | X |  |  |  |  | X |  |  |  |  |  |  |  |
+| trg_valoraciones_before_update |  |  |  |  | X |  |  | X |  |  |  |  |  |  | X |  |  |  |  | X |  |  |  |  |  |  |  |
+| trg_incidencias_before_insert |  |  |  |  |  |  | X |  |  |  |  |  | X |  |  |  |  |  |  |  |  | X |  |  |  |  |  |
+| trg_incidencias_before_update |  |  |  |  |  |  | X |  |  |  |  |  | X |  |  |  |  |  |  |  |  | X |  |  |  |  |  |
+| trg_habitaciones_before_update |  |  |  | X | X |  |  |  |  |  | X |  |  |  |  |  |  |  | X |  |  |  |  |  |  |  |  |
+| fk_clientes_usuarios | X | X |  |  |  |  |  |  | X |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| fk_reservas_clientes |  | X |  |  | X |  |  |  |  | X |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| fk_reservas_habitaciones |  |  |  | X | X |  |  |  |  |  | X |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| fk_servicioscontratados_reservas |  |  |  |  | X |  |  |  |  |  |  | X |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| fk_servicioscontratados_servicios |  |  |  |  |  | X |  |  |  |  |  | X |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| fk_incidencias_habitaciones |  |  |  | X |  |  | X |  |  |  |  |  |  | X |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| fk_incidencias_empleados |  |  | X |  |  |  | X |  |  |  |  |  | X |  |  |  |  |  |  |  |  | X |  |  |  |  |  |
+| fk_valoraciones_reservas |  |  |  |  | X |  |  | X |  |  |  |  |  |  | X |  |  |  |  |  |  |  |  |  |  |  |  |
+| uq_empleados_nss |  |  | X |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | X |  |  |
+| uq_habitaciones_numero |  |  |  | X |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | X |  |
+| ck_reservas_fechas |  |  |  |  | X |  |  |  |  |  |  |  |  |  |  | X |  |  |  |  |  |  |  |  |  |  |  |
+| ck_reservas_horas |  |  |  |  | X |  |  |  |  |  |  |  |  |  |  | X |  |  |  |  |  |  |  |  |  |  |  |
+| ck_reservas_huespedes |  |  |  |  | X |  |  |  |  |  |  |  |  |  |  |  |  | X |  |  |  |  |  |  |  |  |  |
+| ck_incidencias_empleado |  |  |  |  |  |  | X |  |  |  |  |  | X |  |  |  |  |  |  |  |  | X |  |  |  |  |  |
+| ck_incidencias_prioridad |  |  |  |  |  |  | X |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | X |  |  |  |  |
+| uq_valoraciones_reserva |  |  |  |  |  |  |  | X |  |  |  |  |  |  | X |  |  |  |  | X |  |  |  |  |  |  |  |
+| ck_valoraciones_puntuacion |  |  |  |  |  |  |  | X |  |  |  |  |  |  |  |  |  |  |  |  | X |  |  |  |  |  |  |
+| precio_total_reserva (función) |  |  |  | X | X | X |  |  |  |  | X | X |  |  |  |  |  |  |  |  |  |  |  | X |  |  |  |
+
 Se consideran todo tipo de constraints declarativas (aquellas definidas durante el CREATE TABLE).
 -- fin entregable 3 --
 
